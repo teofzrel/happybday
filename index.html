@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buon Compleanno! 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas per i fuochi d'artificio -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Sezione Hero - Auguri -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="title">Buon Compleanno!</h1>
+            <div class="cake-emoji">🎂</div>
+            <p class="subtitle">Ad una persona speciale</p>
+            <div class="hearts">
+                <span>💖</span>
+                <span>✨</span>
+                <span>💖</span>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Scorri per il regalo</span>
+            <div class="arrow-down">↓</div>
+        </div>
+    </section>
+
+    <!-- Sezione Regalo -->
+    <section class="gift-section">
+        <div class="gift-intro">
+            <div class="gift-box" id="giftBox">🎁</div>
+            <h2 class="gift-title">Ho un regalo per te...</h2>
+        </div>
+
+        <!-- Rivelazione progressiva -->
+        <div class="reveal-container">
+            <div class="reveal-item" data-delay="0">
+                <div class="reveal-card">
+                    <span class="reveal-emoji">📅</span>
+                    <p class="reveal-text">31 Gennaio - 3 Febbraio</p>
+                </div>
+            </div>
+
+            <div class="reveal-item" data-delay="1">
+                <div class="reveal-card">
+                    <span class="reveal-emoji">🧳</span>
+                    <p class="reveal-text">Prepara la valigia...</p>
+                </div>
+            </div>
+
+            <div class="reveal-item" data-delay="2">
+                <div class="reveal-card">
+                    <span class="reveal-emoji">🎒</span>
+                    <p class="reveal-text">...e lo zaino...</p>
+                </div>
+            </div>
+
+            <div class="reveal-item" data-delay="3">
+                <div class="reveal-card">
+                    <span class="reveal-emoji">🎿</span>
+                    <p class="reveal-text">...la tuta da neve...</p>
+                </div>
+            </div>
+
+            <div class="reveal-item" data-delay="4">
+                <div class="reveal-card">
+                    <span class="reveal-emoji">👙</span>
+                    <p class="reveal-text">...e il costume!</p>
+                </div>
+            </div>
+
+            <div class="reveal-item final" data-delay="5">
+                <div class="reveal-card mystery">
+                    <span class="reveal-emoji">🌍</span>
+                    <p class="reveal-text destination">Destinazione?</p>
+                    <p class="reveal-text mystery-text">SCONOSCIUTA</p>
+                    <span class="wink">😉</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messaggio finale -->
+        <div class="final-message">
+            <p>Ti amo! 💕</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

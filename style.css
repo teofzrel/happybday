@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* Canvas Fuochi d'artificio */
+#fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    text-align: center;
+}
+
+.hero-content {
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+    text-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+    margin-bottom: 20px;
+}
+
+.cake-emoji {
+    font-size: clamp(4rem, 15vw, 8rem);
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 200, 100, 0.6));
+}
+
+.subtitle {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: #f8f9fa;
+    margin-top: 20px;
+    opacity: 0.9;
+}
+
+.hearts {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.hearts span {
+    font-size: 2rem;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.hearts span:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.hearts span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+/* Scroll hint */
+.scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 2s ease-out 1s both;
+}
+
+.scroll-hint span {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+.arrow-down {
+    font-size: 1.5rem;
+    animation: bounceDown 1.5s ease-in-out infinite;
+}
+
+/* Gift Section */
+.gift-section {
+    min-height: 100vh;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.gift-intro {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.gift-box {
+    font-size: clamp(5rem, 20vw, 10rem);
+    animation: shake 0.5s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 30px rgba(255, 100, 100, 0.5));
+}
+
+.gift-box:hover {
+    transform: scale(1.1);
+}
+
+.gift-box.opened {
+    animation: explode 0.5s ease-out forwards;
+}
+
+.gift-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    margin-top: 20px;
+    color: #feca57;
+}
+
+/* Reveal Cards */
+.reveal-container {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reveal-item.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.reveal-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reveal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.reveal-emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 15px;
+    animation: wiggle 2s ease-in-out infinite;
+}
+
+.reveal-text {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 600;
+}
+
+/* Card Mystery finale */
+.reveal-card.mystery {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(254, 202, 87, 0.3));
+    border: 2px solid rgba(255, 200, 100, 0.5);
+    padding: 40px;
+}
+
+.destination {
+    color: #feca57;
+    margin-bottom: 10px;
+}
+
+.mystery-text {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 2s ease infinite;
+    letter-spacing: 3px;
+}
+
+.wink {
+    font-size: 3rem;
+    display: block;
+    margin-top: 15px;
+    animation: wink 3s ease-in-out infinite;
+}
+
+/* Final Message */
+.final-message {
+    text-align: center;
+    margin-top: 80px;
+    padding: 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.final-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-message p {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    color: #ff9ff3;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(10px); opacity: 0.5; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@keyframes explode {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes wink {
+    0%, 45%, 55%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(-1); }
+}
+
+/* Confetti burst per quando clicchi il regalo */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100;
+    animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .reveal-card {
+        padding: 25px 20px;
+    }
+
+    .reveal-emoji {
+        font-size: 3rem;
+    }
+
+    .gift-section {
+        padding: 40px 15px;
+    }
+}
+
+/* Sparkle effect */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkle 1s ease-out forwards;
+}
+
+@keyframes sparkle {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
